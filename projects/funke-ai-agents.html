@@ -1,7 +1,7 @@
 ---
 layout: layout
 title: "Enterprise AI Platform & Agent Infrastructure for FUNKE Mediengruppe"
-description: "How Julius Haas co-architected and built FUNKE Mediengruppe's enterprise AI platform on Google Cloud: multi-agent systems with Google ADK, 20+ MCP servers, OAuth-delegated execution sandboxes, LiteLLM governance (40B+ tokens), and corporate client rollouts for 5,000+ active users."
+description: "How Julius Haas co-architected and built FUNKE Mediengruppe's enterprise AI platform on Google Cloud: multi-agent systems with Google ADK, 20+ MCP servers, OAuth-delegated execution sandboxes, LiteLLM governance (over 40 billion tokens), and corporate client rollouts used by around half of the workforce every month."
 ---
 
 <h2 class="page-heading">Enterprise AI Platform & Agent Infrastructure for FUNKE Mediengruppe</h2>
@@ -17,23 +17,23 @@ description: "How Julius Haas co-architected and built FUNKE Mediengruppe's ente
   <span class="project-tag">Multi-Agent Systems</span>
 </div>
 
-<p>Working closely with Chief AI Officer <a href="https://www.linkedin.com/in/paul-elvers/" target="_blank">Dr. Paul Elvers</a> and Executive Board Member <a href="https://www.linkedin.com/in/stephanthurm/" target="_blank">Stephan Thurm</a>, I co-architected and built the enterprise AI and agent infrastructure for <a href="https://www.funkemedien.de/" target="_blank">FUNKE Mediengruppe</a>, one of Germany's largest media organizations. Operating across editorial, business, and operational divisions, the platform serves <strong>5,000+ active users</strong> with a <strong>92% monthly retention rate</strong>, generating an estimated <strong>€2M+ in annual productivity value</strong> (featured in an official <a href="https://cloud.google.com/customers/funkemediengruppe" target="_blank">Google Cloud Customer Success Story</a>).</p>
+<p>Working closely with Chief AI Officer <a href="https://www.linkedin.com/in/paul-elvers/" target="_blank">Dr. Paul Elvers</a> and Executive Board Member <a href="https://www.linkedin.com/in/stephanthurm/" target="_blank">Stephan Thurm</a>, I co-architected and built the enterprise AI and agent infrastructure for <a href="https://www.funkemedien.de/" target="_blank">FUNKE Mediengruppe</a>, one of Germany's largest media organizations. Operating across editorial, business, and operational divisions, the platform is actively used by <strong>around half of the workforce every month</strong>, with <strong>92% of users returning month after month</strong> and driving large productivity gains across the company (featured in an official <a href="https://cloud.google.com/customers/funkemediengruppe" target="_blank">Google Cloud Customer Success Story</a>).</p>
 <br>
 <p>To turn scattered AI tools into a governed, company-wide capability, we built the platform around an architectural paradigm called <em>"One platform, three doors"</em>:</p>
 
 <ol style="margin-left: 2em; margin-bottom: 1.5em; color: #40484e; line-height: 1.8;">
   <li><strong>The Workbench (Open WebUI):</strong> An accessible interface where newsrooms, business teams, HR, and legal can switch between models and create tailored internal assistants.</li>
-  <li><strong>The Gateway (FUNKE AI API via LiteLLM):</strong> A central routing and policy layer that "right-sizes" spend—directing high-volume queries to fast Gemini Flash models and complex tasks to frontier reasoning models—processing over 40 billion tokens with granular budget and SSO controls.</li>
+  <li><strong>The Gateway (FUNKE AI API via LiteLLM):</strong> A central routing and policy layer that "right-sizes" spend—directing high-volume queries to fast Gemini Flash models and complex tasks to stronger reasoning models—processing over 40 billion tokens with granular budget and SSO controls.</li>
   <li><strong>The Agent Layer (Google ADK & Gemini Engine):</strong> A managed, serverless runtime powering autonomous agents, shared memory, and sandboxed execution environments.</li>
 </ol>
 
 <p>My work focused on hands-on development across the agent framework, tools, sandboxes, and enterprise rollouts:</p>
 
 <ul style="list-style-type: disc; margin-left: 2em; margin-bottom: 1.5em; color: #40484e; line-height: 1.8;">
-  <li><strong>Multi-Agent Orchestration & Core Agents:</strong> Engineered production agent templates (chat & batch) with automated CI/CD and Terraform IaC modules. Built the multi-agent <em>Business Development Agent Team</em> (supervisor agent, specialized subagents, shared state synchronization, and custom Open WebUI rendering functions), alongside production agents like the <em>Synthetic / Deepfake Image Detection Agent</em> (Cloud Run GPU inference with computer vision benchmarks, Sightengine, and Copyleaks integrations) and the <em>Deep Research Agent</em> (a 5-stage pipeline cutting hours of editorial research to under 10 minutes).</li>
-  <li><strong>Model Context Protocol (MCP) Ecosystem:</strong> Designed, deployed, and secured a registry of 20+ enterprise MCP servers packaged in Artifact Registry. Connectors include internal documentation (MPP360), Germany's national news agency (dpa), regional editorial databots, statistical data (Destatis), Periscope/Poliscope, and Slack integration via FastMCP, with full OAuth 2.1 / OIDC token delegation and secret management.</li>
+  <li><strong>Multi-Agent Orchestration & Core Agents:</strong> Engineered production agent templates (chat & batch) with automated CI/CD and Terraform IaC modules. Built the multi-agent <em>Business Development Agent Team</em> (supervisor agent, specialized subagents, shared state synchronization, and custom Open WebUI rendering functions), alongside production agents like the <em>Synthetic / Deepfake Image Detection Agent</em> (Cloud Run GPU inference with computer vision benchmarks, Sightengine, and Copyleaks integrations) and the <em>Deep Research Agent</em> (a 5-stage pipeline running up to 25 searches that turns hours of editorial research into a 10-minute session).</li>
+  <li><strong>Model Context Protocol (MCP) Ecosystem:</strong> Designed, deployed, and secured a registry of 20+ enterprise MCP servers packaged in Artifact Registry. Connectors include internal documentation (MPP360), Germany's national news agency (dpa), regional editorial databots, statistical data (Destatis), Periscope/Poliscope, and Slack integration via FastMCP, with full OAuth / OIDC token delegation and secret management.</li>
   <li><strong>Secure Execution Sandboxes & Isolation:</strong> Architected and built an MCP server abstraction layer on top of Google Cloud's sandbox solution (Agent Engine runtime). Implemented user management with a custom OAuth delegation flow so individual employees could provision and interact with secure, isolated sandboxes with shell access and computer use capabilities restricted exclusively to them.</li>
-  <li><strong>Model Governance & Intelligent Right-Sizing:</strong> Configured centralized LiteLLM gateway governance routing over 40 billion tokens across Gemini Flash, Claude Opus 4.7/5.5, and Sonnet 4.6. Implemented granular SSO user budgets, token rate limiting, and automated credential rotation.</li>
+  <li><strong>Model Governance & Intelligent Right-Sizing:</strong> Configured centralized LiteLLM gateway governance routing over 40 billion tokens (June–August 2026), with 84.6% of all model outputs generated on Google Cloud and nearly 40% powered by the Gemini Flash family alongside stronger reasoning models. Implemented granular SSO user budgets, token rate limiting, and automated credential rotation.</li>
   <li><strong>Enterprise Client Rollouts & Enablement:</strong> Led the corporate rollout of modern AI desktop and CLI clients across business units and executive leadership—integrating Claude Desktop, Claude Code, OpenCode, and OpenWork into existing IT systems. Tailored client-specific configurations, permissions, and security guardrails, and built automated build-time bi-lingual documentation (DE/EN) for the internal FUNKE AI Developer Portal.</li>
 </ul>
 
@@ -48,7 +48,7 @@ description: "How Julius Haas co-architected and built FUNKE Mediengruppe's ente
         Build only what lasts: FUNKE's AI platform on Google Cloud
       </h3>
       <p style="font-size: 14px; color: #40484e; margin: 0; line-height: 1.6;">
-        Google Cloud published an in-depth customer story detailing how FUNKE transformed scattered tools into an enterprise capability on Google Cloud infrastructure—routing 40B+ tokens, scaling to 5,000+ monthly active users (92% retention), and generating over &euro;2M in annual productivity value.
+        Google Cloud published an in-depth customer story detailing how FUNKE transformed scattered tools into an enterprise capability on Google Cloud infrastructure—used by around half of the workforce every month with 92% retention, generating 84.6% of model outputs on Google Cloud (over 40 billion tokens), and turning hours of research into a 10-minute session.
       </p>
     </div>
     <div style="display: flex; align-items: center;">
@@ -68,7 +68,7 @@ description: "How Julius Haas co-architected and built FUNKE Mediengruppe's ente
         FUNKE AI — Das Gateway bleibt
       </h3>
       <p style="font-size: 14px; color: #40484e; margin: 0; line-height: 1.6;">
-        Chief AI Officer Dr. Paul Elvers shared an architectural perspective on why owning the central AI gateway creates compounding value while individual models become commodities—highlighting how centralized routing, caching, and MCP tooling scale across the company. Browse the 9-slide carousel below.
+        Chief AI Officer Dr. Paul Elvers shared an architectural perspective on why owning the central AI gateway creates compounding value while individual models become commodities—highlighting how centralized routing, caching, and MCP tooling scale across the company. Browse the architecture carousel below.
       </p>
     </div>
     <div style="display: flex; align-items: center;">
